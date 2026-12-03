@@ -1,0 +1,156 @@
+@import 'tailwindcss';
+
+/* Token desain NUSADIKA (design.md §15) */
+@theme {
+  --color-navy-900: #101b2c;
+  --color-navy-800: #1a2840;
+  --color-navy-700: #26364f;
+  --color-navy-300: #a9b3c2;
+  --color-navy-200: #c9d0da;
+  --color-ivory: #f5f2eb;
+  --color-ivory-50: #faf8f4;
+  --color-ivory-100: #f0ece3;
+  --color-ivory-200: #e9e3d7;
+  --color-ivory-300: #dcd4c4;
+  --color-gold: #d6bb82;
+  --color-gold-700: #8c6d2f;
+  --color-slate: #536174;
+  --color-slate-400: #7d8796;
+  --color-hairline: #e4ded2;
+
+  --color-success: #2f6b4f;
+  --color-success-tint: #e6f0ea;
+  --color-warning: #8a5a12;
+  --color-warning-tint: #f8edd9;
+  --color-danger: #a23b3b;
+  --color-danger-tint: #f6e3e1;
+  --color-info: #2d5b88;
+  --color-info-tint: #e3ecf5;
+  --color-neutral: #536174;
+  --color-neutral-tint: #eef0f3;
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+
+  --shadow-xs: 0 1px 2px rgba(16, 27, 44, 0.06);
+  --shadow-sm: 0 2px 8px rgba(16, 27, 44, 0.06);
+  --shadow-md: 0 8px 24px rgba(16, 27, 44, 0.1);
+  --shadow-lg: 0 16px 48px rgba(16, 27, 44, 0.18);
+}
+
+@theme inline {
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), Georgia, serif;
+}
+
+@layer base {
+  body {
+    background: var(--color-ivory);
+    color: var(--color-navy-900);
+    font-size: 0.875rem;
+    line-height: 1.375rem;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-navy-700);
+    outline-offset: 2px;
+  }
+  .latar-navy :focus-visible {
+    outline-color: var(--color-gold);
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* Gerak & umpan balik halaman aplikasi, mengikuti gaya beranda (landing):
+   kurva cubic-bezier(0.22, 1, 0.36, 1), muncul naik 24px selama 700ms, jeda bertahap 120ms,
+   dan garis emas yang tergambar dari kiri. Semua dimatikan oleh prefers-reduced-motion di bawah.
+   Keyframe hanya mendefinisikan keadaan awal, sehingga tanpa animasi elemen tetap tampil normal. */
+@keyframes masuk {
+  from { opacity: 0; transform: translateY(24px); }
+}
+@keyframes masuk-kecil {
+  from { opacity: 0; transform: translateY(0.5em); }
+}
+@keyframes pudar {
+  from { opacity: 0; }
+}
+@keyframes muncul {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+}
+@keyframes geser-kanan {
+  from { transform: translateX(32px); opacity: 0; }
+}
+@keyframes geser-kiri {
+  from { transform: translateX(-32px); opacity: 0; }
+}
+@keyframes tumbuh {
+  from { transform: scaleX(0); }
+}
+@keyframes kilau {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+@keyframes kilau-tombol {
+  from { transform: translateX(-120%) skewX(-20deg); }
+  to { transform: translateX(220%) skewX(-20deg); }
+}
+
+@theme {
+  --ease-halus: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer utilities {
+  /* Konten halaman saat berpindah menu */
+  .anim-masuk { animation: masuk 700ms var(--ease-halus) both; }
+  /* Elemen muncul berurutan; atur jeda lewat style animation-delay (seperti hero beranda) */
+  .anim-muncul { animation: masuk-kecil 700ms var(--ease-halus) both; }
+  /* Anak-anak muncul bergiliran dengan jeda 120ms (kartu statistik) */
+  .anim-stagger > * { animation: masuk 700ms var(--ease-halus) both; }
+  .anim-stagger > :nth-child(2) { animation-delay: 120ms; }
+  .anim-stagger > :nth-child(3) { animation-delay: 240ms; }
+  .anim-stagger > :nth-child(4) { animation-delay: 360ms; }
+  .anim-stagger > :nth-child(5) { animation-delay: 480ms; }
+  .anim-stagger > :nth-child(n + 6) { animation-delay: 600ms; }
+  /* Bar progres/proporsi dan garis emas tergambar dari kiri */
+  .anim-bar { transform-origin: left; animation: tumbuh 700ms var(--ease-halus) 200ms both; }
+  .anim-garis { transform-origin: left; animation: tumbuh 700ms var(--ease-halus) 300ms both; }
+  .anim-toast { animation: muncul 300ms var(--ease-halus) both; }
+  /* Garis kilau tipis untuk penanda memuat di menu */
+  .anim-kilau { animation: kilau 900ms ease-in-out infinite; }
+}
+
+/* Kilau tipis yang melintas pada tombol utama saat di-hover (sama dengan tombol beranda). */
+.efek-kilau { position: relative; overflow: hidden; }
+.efek-kilau::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: rgba(255, 255, 255, 0.18);
+  transform: translateX(-120%) skewX(-20deg);
+  pointer-events: none;
+}
+.efek-kilau:hover::after { animation: kilau-tombol 0.7s ease-out; }
+
+/* Modal & drawer (native <dialog>) */
+dialog[open] { animation: muncul 300ms var(--ease-halus); }
+dialog[open].dialog-drawer { animation: geser-kanan 400ms var(--ease-halus); }
+dialog[open].dialog-kiri { animation: geser-kiri 400ms var(--ease-halus); }
+dialog[open]::backdrop { animation: pudar 300ms ease-out; }
+
+/* Gulir halus di semua halaman (tautan #anchor, tombol kembali ke atas). */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

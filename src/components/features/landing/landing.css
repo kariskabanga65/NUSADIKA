@@ -1,0 +1,96 @@
+/* Animasi khusus beranda (landing). Dimatikan otomatis oleh aturan
+   prefers-reduced-motion di globals.css. */
+
+@keyframes nd-muncul {
+  from {
+    opacity: 0;
+    transform: translateY(0.5em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes nd-melayang {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes nd-geser-pola {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 64px 64px;
+  }
+}
+
+@keyframes nd-progres {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes nd-kilau {
+  from {
+    transform: translateX(-120%) skewX(-20deg);
+  }
+  to {
+    transform: translateX(220%) skewX(-20deg);
+  }
+}
+
+/* Elemen hero masuk berurutan; atur jeda lewat style animation-delay. */
+.nd-muncul {
+  animation: nd-muncul 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.nd-kata {
+  display: inline-block;
+  animation: nd-muncul 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.nd-melayang {
+  animation: nd-melayang 7s ease-in-out infinite;
+}
+
+/* Motif kawung (batik) sebagai pola latar, sangat tipis dan bergeser pelan. */
+.nd-pola-kawung {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64' fill='none' stroke='%23D6BB82' stroke-width='1'%3E%3Cellipse cx='20' cy='20' rx='6' ry='12' transform='rotate(-45 20 20)'/%3E%3Cellipse cx='44' cy='20' rx='6' ry='12' transform='rotate(45 44 20)'/%3E%3Cellipse cx='44' cy='44' rx='6' ry='12' transform='rotate(-45 44 44)'/%3E%3Cellipse cx='20' cy='44' rx='6' ry='12' transform='rotate(45 20 44)'/%3E%3Ccircle cx='32' cy='32' r='2' fill='%23D6BB82'/%3E%3Ccircle cx='0' cy='0' r='2' fill='%23D6BB82'/%3E%3Ccircle cx='64' cy='0' r='2' fill='%23D6BB82'/%3E%3Ccircle cx='0' cy='64' r='2' fill='%23D6BB82'/%3E%3Ccircle cx='64' cy='64' r='2' fill='%23D6BB82'/%3E%3C/svg%3E");
+  background-size: 64px 64px;
+  animation: nd-geser-pola 30s linear infinite;
+  -webkit-mask-image: radial-gradient(ellipse 70% 80% at 75% 45%, #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 80% at 75% 45%, #000 20%, transparent 75%);
+}
+
+.nd-progres {
+  transform-origin: left;
+  animation: nd-progres linear both;
+}
+
+/* Kilau tipis yang melintas pada tombol saat di-hover. */
+.nd-kilau {
+  position: relative;
+  overflow: hidden;
+}
+.nd-kilau::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: rgba(255, 255, 255, 0.55);
+  transform: translateX(-120%) skewX(-20deg);
+  pointer-events: none;
+}
+.nd-kilau:hover::after {
+  animation: nd-kilau 0.7s ease-out;
+}
