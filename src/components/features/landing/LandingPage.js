@@ -5,7 +5,7 @@ import { MAKS_SKS, NAMA_LENGKAP, PILAR, SUBJUDUL, TAGLINE } from '@/lib/config';
 import { Reveal } from './Gerak';
 import HeaderLanding from './HeaderLanding';
 import LayananInteraktif from './LayananInteraktif';
-import RingkasanFitur from './RingkasanFitur';
+import Maskot3D from './Maskot3D';
 import './landing.css';
 import { ALUR, NAVIGASI, PERAN } from './konten';
 
@@ -72,7 +72,7 @@ function Hero({ tujuan, labelTujuan, sudahMasuk }) {
           </p>
         </div>
         <Reveal delay={300} className="mx-auto w-full max-w-md lg:mx-0 lg:justify-self-end">
-          <RingkasanFitur maksSks={MAKS_SKS} />
+          <Maskot3D />
         </Reveal>
       </div>
     </section>

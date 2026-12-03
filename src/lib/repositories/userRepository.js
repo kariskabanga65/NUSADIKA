@@ -52,6 +52,7 @@ export async function cariProfil(userId) {
 const SORT_USER = { email: 'u.email', role: 'u.role', dibuat: 'u.created_at' };
 
 // FR-012: daftar akun tanpa hash; nama diambil dari profil mahasiswa/dosen (N-01).
+// Akun Admin selalu di urutan teratas, apa pun kolom urutnya.
 export async function daftarUser({ role, aktif, q, sort = 'email', order = 'asc', limit, offset }) {
   const kolom = SORT_USER[sort] ?? SORT_USER.email;
   const arah = order === 'desc' ? 'DESC' : 'ASC';
@@ -65,7 +66,7 @@ export async function daftarUser({ role, aktif, q, sort = 'email', order = 'asc'
       WHERE ($1::TEXT IS NULL OR u.role = $1)
         AND ($2::BOOLEAN IS NULL OR u.is_active = $2)
         AND ($3::TEXT IS NULL OR u.email ILIKE '%' || $3 || '%' OR m.nama ILIKE '%' || $3 || '%' OR d.nama ILIKE '%' || $3 || '%')
-      ORDER BY ${kolom} ${arah}, u.id
+      ORDER BY (u.role = 'ADMIN') DESC, ${kolom} ${arah}, u.id
       LIMIT $4 OFFSET $5`,
     [role || null, aktif ?? null, q || null, limit, offset],
   );
