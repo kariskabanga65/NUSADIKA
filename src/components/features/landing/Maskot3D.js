@@ -2,9 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 
-// Maskot NUSADIKA: koala 3D bergaya boneka tiup, memakai toga akademik hitam
-// ala Oxford, dasi kupu-kupu putih, tudung berlapis emas, dan topi wisuda.
-// Dibangun dari bentuk dasar three.js (tanpa file model), tanpa logo.
+// Maskot NUSADIKA: koala 3D bergaya boneka tiup.
 // Animasi: bernapas, melayang, kepala mengikuti kursor, berkedip, lompat saat diklik.
 export default function Maskot3D() {
   const wadah = useRef(null);
@@ -31,10 +29,9 @@ export default function Maskot3D() {
 
   return (
     <div ref={wadah} className="relative w-full">
-      {/* Penjaga rasio 1:1. Tidak memakai aspect-ratio karena di Safari tingginya bisa 0
-          saat semua isinya berposisi absolute. */}
+      {/* Penjaga rasio 1:1. */}
       <div aria-hidden className="pb-[100%]" />
-      {/* Lingkaran latar agar siluet toga hitam tetap terbaca di atas navy. */}
+      {/* Lingkaran latar agar siluet toga tetap terbaca di atas navy. */}
       <div aria-hidden className="absolute inset-[9%] rounded-full border border-navy-700 bg-navy-800/80" />
       <div aria-hidden className="absolute inset-[15%] rounded-full border border-gold/20" />
       {/* Gambar statis: tampil selama memuat dan bila WebGL tidak tersedia. */}
@@ -44,7 +41,7 @@ export default function Maskot3D() {
         aria-hidden
         className={`pointer-events-none absolute inset-0 size-full object-contain transition-opacity duration-500 ${siap ? 'opacity-0' : 'opacity-100'}`}
       />
-      <span className="sr-only">Maskot NUSADIKA: koala biru memakai toga dan topi wisuda.</span>
+      <span className="sr-only">Maskot NUSADIKA: koala biru memakai toga dan topi wisuda merah marun.</span>
     </div>
   );
 }
@@ -106,10 +103,10 @@ function bangun(THREE, el, onSiap) {
     hitam: plastik(0x0e1420, { roughness: 0.15, clearcoat: 1 }),
     kilau: new THREE.MeshBasicMaterial({ color: 0xffffff }),
     pipi: new THREE.MeshStandardMaterial({ color: 0xf3a9b8, transparent: true, opacity: 0.45, roughness: 1 }),
-    toga: kain(0x141821, { side: THREE.DoubleSide }),
+    toga: kain(0x7f1d1d, { roughness: 0.78, side: THREE.DoubleSide }),
     emas: kain(0xd6bb82, { roughness: 0.45, metalness: 0.35, side: THREE.DoubleSide }),
     kemeja: kain(0xf8f6f1),
-    buku: kain(0x1a2840, { roughness: 0.6 }),
+    buku: kain(0x111827, { roughness: 0.6 }),
     kertas: kain(0xf0ece3),
   };
   mat.push(M.kilau, M.pipi);
@@ -145,7 +142,7 @@ function bangun(THREE, el, onSiap) {
   // Toga: cangkang terbuka di depan sehingga kemeja dan perut terlihat.
   const togaGeo = g(new THREE.SphereGeometry(1.12, 48, 32, Math.PI / 2 + 0.55, Math.PI * 2 - 1.1, 0.42, 2.05));
   mesh(togaGeo, M.toga, [0, -0.5, 0], [1.08, 1.17, 0.98], tubuh);
-  // Tudung akademik di bahu: luar hitam, lapisan dalam emas.
+  // Tudung akademik di bahu: luar merah marun, lapisan dalam emas.
   const tudungGeo = g(new THREE.TorusGeometry(0.78, 0.17, 16, 48, Math.PI * 1.25));
   const tudung = mesh(tudungGeo, M.toga, [0, 0.32, -0.08], [1.05, 1, 0.85], tubuh);
   tudung.rotation.set(Math.PI / 2 + 0.25, 0, Math.PI * 1.125 - Math.PI);
@@ -226,7 +223,7 @@ function bangun(THREE, el, onSiap) {
     j.rotation.set(0.35, 0, r);
   }
 
-  // Topi wisuda (mortarboard) + rumbai emas
+  // Topi wisuda (mortarboard) merah marun + rumbai emas
   const topi = new THREE.Group();
   topi.position.set(0.05, 0.86, -0.05);
   topi.rotation.set(-0.12, 0, -0.1);

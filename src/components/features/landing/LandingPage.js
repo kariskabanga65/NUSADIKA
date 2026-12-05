@@ -38,7 +38,7 @@ function Hero({ tujuan, labelTujuan, sudahMasuk }) {
           <p {...muncul(0)}>
             <span className="text-xs font-semibold uppercase tracking-[0.24em] text-gold">{SUBJUDUL}</span>
           </p>
-          <h1 className="mt-4 font-serif text-[32px]/10 font-semibold md:text-5xl/[1.15]" aria-label={JUDUL_HERO}>
+          <h1 className="mt-4 font-serif text-[32px]/10 font-semibold md:text-6xl/[1.1]" aria-label={JUDUL_HERO}>
             {kata.map((k, i) => (
               <span key={i} aria-hidden>
                 <span className="nd-kata" style={{ animationDelay: `${150 + i * 70}ms` }}>
