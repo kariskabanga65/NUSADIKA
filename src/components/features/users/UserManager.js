@@ -40,7 +40,6 @@ function RoleBadge({ role }) {
   );
 }
 
-// P-18 (FR-012–FR-013). Pembuatan akun dilakukan lewat P-11/P-13.
 export default function UserManager({ data, page, limit, total, userIdSaya }) {
   const router = useRouter();
   const toast = useToast();
@@ -48,6 +47,13 @@ export default function UserManager({ data, page, limit, total, userIdSaya }) {
   const [ubah, setUbah] = useState({ target: null, proses: false, error: '' });
   const [reset, setReset] = useState(null);
   const [sementara, setSementara] = useState({});
+
+  // Tampilan sementara dipertahankan sampai data server yang baru tiba (mencegah toggle berkedip balik).
+  const [dataLama, setDataLama] = useState(data);
+  if (dataLama !== data) {
+    setDataLama(data);
+    setSementara({});
+  }
 
   const adaFilter = Boolean(url.get('q') || url.get('role') || url.get('aktif'));
   const cari = useCallback((q) => url.set({ q }), [url]);
@@ -65,11 +71,11 @@ export default function UserManager({ data, page, limit, total, userIdSaya }) {
     } else {
       toast(res.error.message, 'danger');
       setUbah({ target: null, proses: false, error: '' });
+      setSementara((m) => {
+        const { [akun.id]: _, ...sisa } = m;
+        return sisa;
+      });
     }
-    setSementara((m) => {
-      const { [akun.id]: _, ...sisa } = m;
-      return sisa;
-    });
   }
 
   // Menonaktifkan perlu konfirmasi; mengaktifkan langsung disimpan.

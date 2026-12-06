@@ -9,12 +9,14 @@ import Skeleton from '@/components/ui/Skeleton';
 import { StatusAkun } from '@/components/ui/StatusBadge';
 import { panggilApi } from '@/lib/api/klien';
 
-// Detail dosen sebagai drawer kanan 480 px (design.md P-13, N-06).
 export default function DrawerDosen({ dosenId, onClose }) {
   const [hasil, setHasil] = useState({ id: null, data: null, error: '' });
 
   useEffect(() => {
-    if (!dosenId) return;
+    if (!dosenId) {
+      setHasil({ id: null, data: null, error: '' }); // buang data lama agar tidak tampil sekilas saat dibuka lagi
+      return;
+    }
     let batal = false;
     panggilApi(`/api/dosen/${dosenId}`).then((res) => {
       if (!batal) setHasil({ id: dosenId, data: res.ok ? res.data : null, error: res.ok ? '' : res.error.message });

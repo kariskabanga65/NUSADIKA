@@ -16,7 +16,6 @@ import UrlFilter from './UrlFilter';
 
 const keTeks = (p) => (p.nilai ? String(p.nilai.angka).replace('.', ',') : '');
 
-// P-22: peserta MK (KRS disetujui) + input/perbarui nilai.
 export default function GradeTable({ mataKuliah, peserta, ringkasan, periode, opsiPeriode }) {
   const router = useRouter();
   const toast = useToast();
@@ -25,14 +24,24 @@ export default function GradeTable({ mataKuliah, peserta, ringkasan, periode, op
   const [cari, setCari] = useState('');
   const [hanyaBelum, setHanyaBelum] = useState(false);
   const [proses, setProses] = useState(false);
+  // Baris yang gagal disimpan: isian dan pesan errornya dipertahankan setelah data server dimuat ulang.
+  const [tertahan, setTertahan] = useState({});
   const refs = useRef({});
 
   // Data server baru (setelah simpan/ganti periode) → reset isian.
   const [sumber, setSumber] = useState(peserta);
   if (sumber !== peserta) {
     setSumber(peserta);
-    setTeks(Object.fromEntries(peserta.map((p) => [p.detailKrsId, keTeks(p)])));
-    setErrorBaris({});
+    const awal = Object.fromEntries(peserta.map((p) => [p.detailKrsId, keTeks(p)]));
+    const errs = {};
+    for (const [id, sisa] of Object.entries(tertahan)) {
+      if (id in awal) {
+        awal[id] = sisa.teks;
+        errs[id] = sisa.error;
+      }
+    }
+    setTeks(awal);
+    setErrorBaris(errs);
   }
 
   const berubah = useMemo(
@@ -75,6 +84,7 @@ export default function GradeTable({ mataKuliah, peserta, ringkasan, periode, op
     setErrorBaris(errors);
     if (Object.keys(errors).length) return;
 
+    setTertahan({});
     setProses(true);
     let tersimpan = 0;
     const gagal = {};
@@ -93,6 +103,7 @@ export default function GradeTable({ mataKuliah, peserta, ringkasan, periode, op
     if (Object.keys(gagal).length) {
       toast('Sebagian nilai tidak dapat disimpan. Periksa baris yang ditandai.', 'danger');
       setErrorBaris(gagal);
+      setTertahan(Object.fromEntries(Object.entries(gagal).map(([id, error]) => [id, { teks: teks[id] ?? '', error }])));
     }
     router.refresh();
   }
@@ -100,6 +111,7 @@ export default function GradeTable({ mataKuliah, peserta, ringkasan, periode, op
   const batal = () => {
     setTeks(Object.fromEntries(peserta.map((p) => [p.detailKrsId, keTeks(p)])));
     setErrorBaris({});
+    setTertahan({});
   };
 
   const status = (p) => {
