@@ -1,6 +1,5 @@
-// Struktur menu per role (design.md §6.1). `siap: false` = halaman belum dibuat.
-// `awalan` = cakupan path item bila berbeda dari href (mis. tab laporan).
-import { Award, BarChart3, BookOpen, ClipboardList, GraduationCap, History, LayoutDashboard, Presentation, UserCog } from 'lucide-react';
+// Struktur menu per role.
+import { Award, BarChart3, BookOpen, ClipboardList, GraduationCap, History, House, LayoutDashboard, Presentation, UserCog } from 'lucide-react';
 
 export const MENU = {
   ADMIN: [
@@ -34,7 +33,12 @@ export const MENU = {
     },
   ],
   MAHASISWA: [
-    { items: [{ label: 'Dashboard', href: '/mahasiswa', icon: LayoutDashboard, siap: true }] },
+    {
+      items: [
+        { label: 'Beranda', href: '/', icon: House, siap: true },
+        { label: 'Dashboard', href: '/mahasiswa', icon: LayoutDashboard, siap: true },
+      ],
+    },
     {
       grup: 'Akademik',
       items: [

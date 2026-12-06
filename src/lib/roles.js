@@ -12,13 +12,16 @@ export function rolePemilikPath(pathname) {
   return null;
 }
 
+// Halaman pertama setelah login. Mahasiswa mendarat di beranda personal; role lain langsung ke dashboard.
+export const HALAMAN_AWAL = { ADMIN: '/admin', DOSEN: '/dosen', MAHASISWA: '/' };
+
 // Tujuan setelah login: hanya path internal yang boleh diakses role tersebut.
 export function tujuanSetelahLogin(role, next) {
   if (typeof next !== 'string' || !next.startsWith('/') || next.startsWith('//') || next.includes('\\')) {
-    return BERANDA[role];
+    return HALAMAN_AWAL[role];
   }
   const pathname = next.split(/[?#]/)[0];
   const pemilik = rolePemilikPath(pathname);
   if (pemilik === role || pathname === '/profil') return next;
-  return BERANDA[role];
+  return HALAMAN_AWAL[role];
 }

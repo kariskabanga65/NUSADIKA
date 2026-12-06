@@ -11,7 +11,7 @@ import { ALUR, NAVIGASI, PERAN } from './konten';
 
 const TOMBOL = 'inline-flex h-12 items-center justify-center gap-2 rounded-md px-5 text-[15px] font-semibold transition-colors';
 
-function JudulSeksi({ eyebrow, judul, deskripsi, gelap = false }) {
+export function JudulSeksi({ eyebrow, judul, deskripsi, gelap = false }) {
   return (
     <Reveal className="max-w-2xl">
       <p className={`text-xs font-semibold uppercase tracking-[0.12em] ${gelap ? 'text-gold' : 'text-slate'}`}>{eyebrow}</p>
@@ -154,7 +154,7 @@ function Alur() {
   );
 }
 
-function Informasi({ periode }) {
+export function Informasi({ periode }) {
   const kartu = [
     { icon: CalendarDays, judul: 'Periode Aktif', isi: periode, ket: 'Pengisian KRS dan input nilai mengikuti periode ini.' },
     { icon: Gauge, judul: 'Batas Beban Studi', isi: `${MAKS_SKS} SKS`, ket: 'Batas maksimal SKS per semester saat menyusun KRS.' },
@@ -242,7 +242,6 @@ export default function LandingPage({ user, tujuan, periode }) {
       <a href="#konten" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-white focus:px-4 focus:py-2">
         Lewati ke konten
       </a>
-      {/* Tanpa JavaScript, konten tetap terlihat. */}
       <noscript>
         <style>{'[data-reveal]{opacity:1!important;translate:none!important}'}</style>
       </noscript>
