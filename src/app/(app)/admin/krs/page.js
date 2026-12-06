@@ -1,5 +1,6 @@
 import DaftarKrsAdmin from '@/components/features/krs/DaftarKrsAdmin';
 import { ambil, bacaHalaman } from '@/lib/api/params';
+import { kembaliBilaMelampaui } from '@/lib/api/halaman';
 import { wajibHalaman } from '@/lib/auth/session';
 import { periodeAktif } from '@/lib/config';
 import { STATUS_KRS, daftarKrs, hitungPerStatus, opsiPeriode } from '@/lib/repositories/krsRepository';
@@ -27,6 +28,7 @@ export default async function Page({ searchParams }) {
     daftarKrs({ ...filter, status: status === 'SEMUA' ? null : status, limit, offset }),
     opsiPeriode(),
   ]);
+  kembaliBilaMelampaui({ data, page, path: '/admin/krs', sp });
   const adaAktif = periodeTersedia.some((p) => p.tahunAkademik === aktif.tahunAkademik && p.semester === aktif.semester);
   const opsi = adaAktif ? periodeTersedia : [aktif, ...periodeTersedia];
 

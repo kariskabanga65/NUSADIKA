@@ -1,5 +1,6 @@
 import MataKuliahManager from '@/components/features/mata-kuliah/MataKuliahManager';
 import { ambil, bacaHalaman, bacaUrutan, bilanganAman } from '@/lib/api/params';
+import { kembaliBilaMelampaui } from '@/lib/api/halaman';
 import { wajibHalaman } from '@/lib/auth/session';
 import { opsiDosen } from '@/lib/repositories/dosenRepository';
 import { SORT_MATA_KULIAH, daftarMataKuliah } from '@/lib/repositories/mataKuliahRepository';
@@ -23,5 +24,6 @@ export default async function Page({ searchParams }) {
     }),
     opsiDosen(),
   ]);
+  kembaliBilaMelampaui({ data, page, path: '/admin/mata-kuliah', sp });
   return <MataKuliahManager data={data} page={page} limit={limit} total={total} dosen={dosen} />;
 }

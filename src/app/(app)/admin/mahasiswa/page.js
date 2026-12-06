@@ -1,5 +1,6 @@
 import MahasiswaManager from '@/components/features/mahasiswa/MahasiswaManager';
 import { ambil, bacaHalaman, bacaUrutan, bilanganAman } from '@/lib/api/params';
+import { kembaliBilaMelampaui } from '@/lib/api/halaman';
 import { wajibHalaman } from '@/lib/auth/session';
 import { SORT_MAHASISWA, daftarMahasiswa, opsiAngkatan } from '@/lib/repositories/mahasiswaRepository';
 
@@ -23,5 +24,6 @@ export default async function Page({ searchParams }) {
     }),
     opsiAngkatan(),
   ]);
+  kembaliBilaMelampaui({ data, page, path: '/admin/mahasiswa', sp });
   return <MahasiswaManager data={data} page={page} limit={limit} total={total} opsiAngkatan={angkatan} />;
 }

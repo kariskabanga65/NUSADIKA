@@ -1,5 +1,6 @@
 import DataNilaiAdmin from '@/components/features/nilai/DataNilaiAdmin';
 import { ambil, bacaHalaman, bilanganAman } from '@/lib/api/params';
+import { kembaliBilaMelampaui } from '@/lib/api/halaman';
 import { wajibHalaman } from '@/lib/auth/session';
 import { bacaPeriode, kodePeriode, labelPeriode } from '@/lib/periode';
 import { opsiPeriode } from '@/lib/repositories/krsRepository';
@@ -27,6 +28,7 @@ export default async function Page({ searchParams }) {
     opsiPeriode(),
     daftarMataKuliah({ sort: 'kode', limit: 500, offset: 0 }),
   ]);
+  kembaliBilaMelampaui({ data, page, path: '/admin/nilai', sp });
   return (
     <DataNilaiAdmin
       data={data}

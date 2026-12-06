@@ -1,5 +1,6 @@
 import KatalogMataKuliah from '@/components/features/mata-kuliah/KatalogMataKuliah';
 import { ambil, bacaHalaman, bilanganAman } from '@/lib/api/params';
+import { kembaliBilaMelampaui } from '@/lib/api/halaman';
 import { wajibHalaman } from '@/lib/auth/session';
 import { periodeAktif } from '@/lib/config';
 import { daftarMataKuliah, mataKuliahDiKrs } from '@/lib/repositories/mataKuliahRepository';
@@ -21,5 +22,6 @@ export default async function Page({ searchParams }) {
     }),
     user.profil ? mataKuliahDiKrs(user.profil.mahasiswaId, periodeAktif()) : [],
   ]);
+  kembaliBilaMelampaui({ data, page, path: '/mahasiswa/mata-kuliah', sp });
   return <KatalogMataKuliah data={data} page={page} limit={limit} total={total} diKrs={diKrs} />;
 }

@@ -1,5 +1,6 @@
 import UserManager from '@/components/features/users/UserManager';
 import { ambil, bacaHalaman, bacaUrutan } from '@/lib/api/params';
+import { kembaliBilaMelampaui } from '@/lib/api/halaman';
 import { wajibHalaman } from '@/lib/auth/session';
 import { daftarUser } from '@/lib/repositories/userRepository';
 import { ROLE } from '@/lib/roles';
@@ -21,5 +22,6 @@ export default async function Page({ searchParams }) {
     limit,
     offset,
   });
+  kembaliBilaMelampaui({ data, page, path: '/admin/users', sp });
   return <UserManager data={data} page={page} limit={limit} total={total} userIdSaya={user.id} />;
 }
