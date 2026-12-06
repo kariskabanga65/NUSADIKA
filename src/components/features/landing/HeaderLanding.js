@@ -2,13 +2,16 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { ArrowUp, LogIn, Menu, X } from 'lucide-react';
+import { ArrowUp, LayoutDashboard, LogIn, LogOut, Menu, X } from 'lucide-react';
 import Logo from '@/components/layout/Logo';
+import { inisial } from '@/components/layout/inisial';
+import { useLogout } from '@/components/layout/useLogout';
 import { NAVIGASI } from './konten';
 
-// Header beranda: bayangan saat discroll, penanda seksi aktif, bilah progres,
-// menu mobile, tombol kembali ke atas, dan smooth scroll untuk tautan #anchor.
-export default function HeaderLanding({ tujuan, labelTujuan }) {
+// Header beranda dan navigasi
+export default function HeaderLanding({ tujuan, labelTujuan, navigasi = NAVIGASI, pengguna = null }) {
+  const { keluar, proses } = useLogout();
+  const Ikon = pengguna ? LayoutDashboard : LogIn;
   const [y, setY] = useState(0);
   const [progres, setProgres] = useState(0);
   const [aktif, setAktif] = useState('');
@@ -34,7 +37,7 @@ export default function HeaderLanding({ tujuan, labelTujuan }) {
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
 
-    const seksi = NAVIGASI.map((n) => document.querySelector(n.href)).filter(Boolean);
+    const seksi = navigasi.map((n) => document.querySelector(n.href)).filter(Boolean);
     const io = new IntersectionObserver(
       (entri) => {
         for (const e of entri) if (e.isIntersecting) setAktif(`#${e.target.id}`);
@@ -50,7 +53,7 @@ export default function HeaderLanding({ tujuan, labelTujuan }) {
       if (bingkai) cancelAnimationFrame(bingkai);
       io.disconnect();
     };
-  }, []);
+  }, [navigasi]);
 
   useEffect(() => {
     if (!buka) return;
@@ -73,7 +76,7 @@ export default function HeaderLanding({ tujuan, labelTujuan }) {
             <Logo />
           </Link>
           <nav aria-label="Navigasi beranda" className="hidden items-center gap-1 md:flex">
-            {NAVIGASI.map((n) => (
+            {navigasi.map((n) => (
               <a
                 key={n.href}
                 href={n.href}
@@ -93,13 +96,37 @@ export default function HeaderLanding({ tujuan, labelTujuan }) {
             ))}
           </nav>
           <div className="flex items-center gap-2">
+            {pengguna && (
+              <Link
+                href="/profil"
+                aria-label={`Profil ${pengguna.nama}`}
+                className="flex h-10 items-center gap-2 rounded-md px-1.5 transition-colors hover:bg-ivory-100 max-sm:hidden"
+              >
+                <span className="grid size-8 place-items-center rounded-full bg-navy-900 text-xs font-semibold text-ivory" aria-hidden>
+                  {inisial(pengguna.nama)}
+                </span>
+                <span className="hidden max-w-40 truncate text-[13px] font-medium lg:block">{pengguna.nama}</span>
+              </Link>
+            )}
             <Link
               href={tujuan}
               className="inline-flex h-10 items-center justify-center gap-2 rounded-md bg-navy-900 px-4 text-sm font-semibold text-white transition-colors hover:bg-navy-800 max-sm:hidden"
             >
-              <LogIn size={16} aria-hidden />
+              <Ikon size={16} aria-hidden />
               {labelTujuan}
             </Link>
+            {pengguna && (
+              <button
+                type="button"
+                onClick={keluar}
+                disabled={proses}
+                aria-label="Keluar"
+                title="Keluar"
+                className="grid size-10 place-items-center rounded-md text-navy-900 transition-colors hover:bg-ivory-100 disabled:opacity-50 max-sm:hidden"
+              >
+                <LogOut size={18} aria-hidden />
+              </button>
+            )}
             <button
               type="button"
               className="grid size-11 place-items-center rounded-md text-navy-900 transition-colors hover:bg-ivory-100 md:hidden"
@@ -121,7 +148,7 @@ export default function HeaderLanding({ tujuan, labelTujuan }) {
         >
           <nav aria-label="Navigasi beranda (mobile)" className="overflow-hidden" inert={!buka}>
             <ul className="space-y-1 px-4 py-3">
-              {NAVIGASI.map((n) => (
+              {navigasi.map((n) => (
                 <li key={n.href}>
                   <a
                     href={n.href}
@@ -139,10 +166,23 @@ export default function HeaderLanding({ tujuan, labelTujuan }) {
                   href={tujuan}
                   className="flex h-11 items-center justify-center gap-2 rounded-md bg-navy-900 font-semibold text-white"
                 >
-                  <LogIn size={16} aria-hidden />
+                  <Ikon size={16} aria-hidden />
                   {labelTujuan}
                 </Link>
               </li>
+              {pengguna && (
+                <li>
+                  <button
+                    type="button"
+                    onClick={keluar}
+                    disabled={proses}
+                    className="flex h-11 w-full items-center justify-center gap-2 rounded-md border border-hairline font-semibold text-danger transition-colors hover:bg-ivory-100 disabled:opacity-50"
+                  >
+                    <LogOut size={16} aria-hidden />
+                    Keluar
+                  </button>
+                </li>
+              )}
             </ul>
           </nav>
         </div>
