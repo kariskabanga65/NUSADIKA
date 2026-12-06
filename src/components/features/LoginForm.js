@@ -1,6 +1,5 @@
 'use client';
 
-import { useRouter } from 'next/navigation';
 import { useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { Lock, Mail } from 'lucide-react';
@@ -11,7 +10,6 @@ import { tujuanSetelahLogin } from '@/lib/roles';
 import { validasiLogin } from '@/lib/validation/auth';
 
 export default function LoginForm({ next, sesiBerakhir }) {
-  const router = useRouter();
   const [nilai, setNilai] = useState({ email: '', password: '' });
   const [disentuh, setDisentuh] = useState({});
   const [errorServer, setErrorServer] = useState('');
@@ -48,8 +46,7 @@ export default function LoginForm({ next, sesiBerakhir }) {
       });
       const hasil = await res.json();
       if (res.ok) {
-        router.replace(tujuanSetelahLogin(hasil.data.user.role, next));
-        router.refresh();
+        window.location.assign(tujuanSetelahLogin(hasil.data.user.role, next));
         return;
       }
       gagal(res.status >= 500 ? 'Tidak dapat terhubung. Coba lagi.' : hasil.error.message);

@@ -115,7 +115,7 @@ export default function ProsesKrs({ krs }) {
         </div>
       )}
 
-      <Card className={`overflow-hidden ${krs.status === 'DIAJUKAN' ? 'mb-24' : ''}`}>
+      <Card className="overflow-hidden">
         {krs.detail.length === 0 ? (
           <EmptyState icon={ClipboardList} title="Belum ada mata kuliah dipilih." />
         ) : (
@@ -156,49 +156,87 @@ export default function ProsesKrs({ krs }) {
       </Card>
 
       {krs.status === 'DIAJUKAN' && (
-        <div className="fixed inset-x-0 bottom-0 z-10 border-t border-hairline bg-white p-4 shadow-md md:left-18 lg:left-66">
-          <div className="mx-auto flex max-w-7xl items-center justify-end gap-2 max-sm:[&>*]:flex-1">
-            <span className="mr-auto text-[13px] text-slate max-sm:hidden">Keputusan KRS ini</span>
-            <Button variant="danger-outline" onClick={() => setDialog('tolak')}>
-              <X size={16} aria-hidden /> Tolak
-            </Button>
-            <Button onClick={() => setDialog('setujui')}>
-              <Check size={16} aria-hidden /> Setujui
-            </Button>
+        <div className="sticky bottom-4 z-10 mt-4 rounded-lg border border-hairline bg-white/95 p-4 shadow-md backdrop-blur-sm">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-[13px] text-slate">
+              Tinjau daftar mata kuliah di atas sebelum mengambil keputusan.
+            </p>
+            <div className="flex items-center gap-2 max-sm:[&>*]:flex-1">
+              <Button variant="danger-outline" onClick={() => setDialog('tolak')}>
+                <X size={16} aria-hidden /> Tolak
+              </Button>
+              <Button onClick={() => setDialog('setujui')}>
+                <Check size={16} aria-hidden /> Setujui
+              </Button>
+            </div>
           </div>
         </div>
       )}
 
       <ConfirmDialog
         open={dialog === 'setujui'}
-        variant="warning"
+        variant="success"
+        size="md"
         title="Setujui KRS?"
-        confirmLabel="Setujui"
+        confirmLabel="Ya, Setujui KRS"
+        loadingLabel="Menyetujui…"
         loading={proses}
         error={error}
         onClose={tutup}
         onConfirm={() => kirim('DISETUJUI')}
         description={
-          <>
-            Setujui KRS <strong className="text-navy-900">{m.nama} ({krs.totalSks} SKS)</strong>?
-          </>
+          <div className="space-y-3">
+            <p>
+              Pastikan rencana studi berikut sudah sesuai sebelum disetujui:
+            </p>
+            <dl className="grid gap-2 rounded-md border border-hairline bg-ivory-50 p-3 text-[13px]">
+              <div className="flex justify-between gap-3">
+                <dt className="text-slate">Mahasiswa</dt>
+                <dd className="text-right font-medium text-navy-900">
+                  {m.nama} <span className="tabular-nums text-slate">({m.nim})</span>
+                </dd>
+              </div>
+              <div className="flex justify-between gap-3">
+                <dt className="text-slate">Periode</dt>
+                <dd className="text-right font-medium text-navy-900">
+                  {krs.tahunAkademik} {labelSemesterAkademik(krs.semester)}
+                </dd>
+              </div>
+              <div className="flex justify-between gap-3">
+                <dt className="text-slate">Beban Studi</dt>
+                <dd className="text-right font-semibold tabular-nums text-navy-900">
+                  {krs.detail.length} mata kuliah · {krs.totalSks} SKS
+                </dd>
+              </div>
+            </dl>
+            <p className="text-xs text-slate">
+              Setelah disetujui, KRS dikunci dan mahasiswa resmi terdaftar sebagai peserta mata kuliah pada periode ini.
+            </p>
+          </div>
         }
       />
       <ConfirmDialog
         open={dialog === 'tolak'}
+        variant="reject"
+        size="md"
         title="Tolak KRS?"
-        confirmLabel="Tolak"
+        confirmLabel="Tolak KRS"
+        loadingLabel="Menolak…"
         loading={proses}
         error={error}
         onClose={tutup}
         onConfirm={() => kirim('DITOLAK')}
         description={
           <div className="space-y-3">
-            <p>KRS {m.nama} akan dikembalikan ke mahasiswa untuk direvisi.</p>
+            <p>
+              KRS <strong className="text-navy-900">{m.nama}</strong> ({krs.totalSks} SKS) akan dikembalikan ke mahasiswa untuk direvisi.
+            </p>
             <Textarea
               label="Alasan penolakan"
               required
               maxLength={500}
+              placeholder="Contoh: SKS melebihi batas atau mata kuliah prasyarat belum diambil."
+              hint="Maksimal 500 karakter. Alasan ini akan terlihat oleh mahasiswa."
               value={catatan}
               error={errorCatatan}
               disabled={proses}

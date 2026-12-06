@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { ArrowUp, LogIn, Menu, X } from 'lucide-react';
+import { ArrowUp, LayoutDashboard, LogIn, Menu, X } from 'lucide-react';
 import Logo from '@/components/layout/Logo';
 import ProfileDropdown from '@/components/layout/ProfileDropdown';
 import { NAVIGASI } from './konten';
@@ -43,7 +43,9 @@ export default function HeaderLanding({ tujuan, labelTujuan, navigasi = NAVIGASI
     );
     seksi.forEach((s) => io.observe(s));
 
-    return () => {
+    const IkonTujuan = tujuan === '/login' ? LogIn : LayoutDashboard;
+
+  return () => {
       html.style.scrollBehavior = sebelumnya;
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
@@ -56,10 +58,14 @@ export default function HeaderLanding({ tujuan, labelTujuan, navigasi = NAVIGASI
     if (!buka) return;
     const onKey = (e) => e.key === 'Escape' && setBuka(false);
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    const IkonTujuan = tujuan === '/login' ? LogIn : LayoutDashboard;
+
+  return () => window.removeEventListener('keydown', onKey);
   }, [buka]);
 
   const terguling = y > 8;
+
+  const IkonTujuan = tujuan === '/login' ? LogIn : LayoutDashboard;
 
   return (
     <>
@@ -98,9 +104,9 @@ export default function HeaderLanding({ tujuan, labelTujuan, navigasi = NAVIGASI
             ) : (
               <Link
                 href={tujuan}
-                className="inline-flex h-10 items-center justify-center gap-2 rounded-md bg-navy-900 px-4 text-sm font-semibold text-white transition-colors hover:bg-navy-800 max-sm:hidden"
+                className="inline-flex h-9 items-center justify-center gap-2 rounded-md border border-slate-400 bg-white px-3.5 text-[13px] font-semibold text-navy-900 transition-colors hover:border-navy-900 hover:bg-ivory-50 max-sm:hidden"
               >
-                <LogIn size={16} aria-hidden />
+                <IkonTujuan size={15} aria-hidden />
                 {labelTujuan}
               </Link>
             )}
@@ -144,7 +150,7 @@ export default function HeaderLanding({ tujuan, labelTujuan, navigasi = NAVIGASI
                     href={tujuan}
                     className="flex h-11 items-center justify-center gap-2 rounded-md bg-navy-900 font-semibold text-white"
                   >
-                    <LogIn size={16} aria-hidden />
+                    <IkonTujuan size={16} aria-hidden />
                     {labelTujuan}
                   </Link>
                 </li>

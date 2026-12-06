@@ -155,7 +155,7 @@ export default function GradeTable({ mataKuliah, peserta, ringkasan, periode, op
         </dl>
       </Card>
 
-      <Card className={`overflow-hidden ${berubah.length ? 'mb-24' : ''}`}>
+      <Card className="overflow-hidden">
         {peserta.length === 0 ? (
           <EmptyState icon={Users} title="Belum ada peserta pada periode ini." description="Peserta muncul setelah KRS mahasiswa disetujui." />
         ) : (
@@ -238,15 +238,17 @@ export default function GradeTable({ mataKuliah, peserta, ringkasan, periode, op
       </Card>
 
       {berubah.length > 0 && (
-        <div className="fixed inset-x-0 bottom-0 z-10 border-t border-hairline bg-white p-4 shadow-md md:left-18 lg:left-66">
-          <div className="mx-auto flex max-w-7xl items-center justify-end gap-2 max-sm:[&>*]:flex-1">
-            <span className="mr-auto text-[13px] text-slate max-sm:hidden">{berubah.length} nilai belum disimpan</span>
-            <Button variant="ghost" onClick={batal} disabled={proses}>
-              Batalkan
-            </Button>
-            <Button onClick={simpan} loading={proses} loadingLabel="Menyimpan…">
-              Simpan Nilai ({berubah.length})
-            </Button>
+        <div className="sticky bottom-4 z-10 mt-4 rounded-lg border border-hairline bg-white/95 p-4 shadow-md backdrop-blur-sm">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <span className="text-[13px] text-slate">{berubah.length} nilai belum disimpan</span>
+            <div className="flex items-center justify-end gap-2 max-sm:[&>*]:flex-1">
+              <Button variant="ghost" onClick={batal} disabled={proses}>
+                Batalkan
+              </Button>
+              <Button onClick={simpan} loading={proses} loadingLabel="Menyimpan…">
+                Simpan Nilai ({berubah.length})
+              </Button>
+            </div>
           </div>
         </div>
       )}

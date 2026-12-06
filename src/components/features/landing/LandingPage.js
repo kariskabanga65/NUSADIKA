@@ -181,16 +181,20 @@ export function Informasi({ periode }) {
   );
 }
 
-function Ajakan({ tujuan, labelTujuan }) {
+function Ajakan({ tujuan, labelTujuan, sudahMasuk }) {
   return (
     <section className="py-16 md:py-20">
       <Reveal className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 md:flex-row md:items-center md:px-8">
         <div>
           <h2 className="font-serif text-2xl/8 font-semibold md:text-[28px]/9">Siap melanjutkan studi Anda?</h2>
-          <p className="mt-2 text-slate">Masuk dengan akun NUSADIKA untuk membuka layanan sesuai peran Anda.</p>
+          <p className="mt-2 text-slate">
+            {sudahMasuk
+              ? 'Akun Anda sudah aktif. Buka dashboard untuk mengelola layanan sesuai peran Anda.'
+              : 'Masuk dengan akun NUSADIKA untuk membuka layanan sesuai peran Anda.'}
+          </p>
         </div>
-        <Link href={tujuan} className={`${TOMBOL} group shrink-0 bg-navy-900 text-white hover:bg-navy-800`}>
-          {labelTujuan}
+        <Link href={tujuan} className={`${TOMBOL} efek-kilau group shrink-0 bg-navy-900 text-white hover:bg-navy-800`}>
+          {sudahMasuk ? labelTujuan : 'Masuk ke Portal'}
           <ArrowRight size={18} aria-hidden className="transition-transform duration-200 group-hover:translate-x-1" />
         </Link>
       </Reveal>
@@ -245,14 +249,14 @@ export default function LandingPage({ user, tujuan, periode }) {
       <noscript>
         <style>{'[data-reveal]{opacity:1!important;translate:none!important}'}</style>
       </noscript>
-      <HeaderLanding tujuan={tujuan} labelTujuan={labelTujuan} />
+      <HeaderLanding tujuan={tujuan} labelTujuan={labelTujuan} pengguna={user?.role === 'MAHASISWA' ? user : null} />
       <main id="konten">
         <Hero tujuan={tujuan} labelTujuan={labelTujuan} sudahMasuk={Boolean(user)} />
         <Layanan />
         <Peran />
         <Alur />
         <Informasi periode={periode} />
-        <Ajakan tujuan={tujuan} labelTujuan={labelTujuan} />
+        <Ajakan tujuan={tujuan} labelTujuan={labelTujuan} sudahMasuk={Boolean(user)} />
       </main>
       <Footer />
     </>

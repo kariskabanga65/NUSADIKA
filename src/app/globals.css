@@ -104,7 +104,7 @@
 
 @layer utilities {
   /* Konten halaman saat berpindah menu */
-  .anim-masuk { animation: masuk 700ms var(--ease-halus) both; }
+  .anim-masuk { animation: masuk 700ms var(--ease-halus) backwards; }
   /* Elemen muncul berurutan; atur jeda lewat style animation-delay (seperti hero beranda) */
   .anim-muncul { animation: masuk-kecil 700ms var(--ease-halus) both; }
   /* Anak-anak muncul bergiliran dengan jeda 120ms (kartu statistik) */
