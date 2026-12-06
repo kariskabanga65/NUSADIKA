@@ -20,7 +20,17 @@ import { tanggal } from '@/lib/format';
 const LABEL_STATUS_MHS = { CUTI: 'Cuti', LULUS: 'Lulus', NONAKTIF: 'Nonaktif' };
 
 function BannerStatus({ krs, onRevisi, proses }) {
-  if (krs.status === 'DRAFT') return <Alert variant="info">KRS belum diajukan. Simpan dan ajukan sebelum batas waktu.</Alert>;
+  if (krs.status === 'DRAFT') {
+    // Setelah revisi, alasan penolakan sebelumnya masih tersimpan di catatan.
+    if (krs.catatan) {
+      return (
+        <Alert variant="warning">
+          Revisi KRS yang ditolak. Alasan penolakan: <strong>{krs.catatan}</strong>. Perbaiki pilihan Anda, lalu ajukan kembali.
+        </Alert>
+      );
+    }
+    return <Alert variant="info">KRS belum diajukan. Simpan dan ajukan sebelum batas waktu.</Alert>;
+  }
   if (krs.status === 'DIAJUKAN') return <Alert variant="warning">KRS diajukan pada {tanggal(krs.tanggalPengajuan)} dan menunggu persetujuan.</Alert>;
   if (krs.status === 'DISETUJUI') return <Alert variant="success">KRS disetujui pada {tanggal(krs.diprosesAt)}.</Alert>;
   return (

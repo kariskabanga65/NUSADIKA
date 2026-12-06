@@ -40,6 +40,7 @@ export default function ProsesKrs({ krs }) {
   const tutup = () => {
     if (proses) return;
     setDialog(null);
+    setCatatan('');
     setError('');
     setErrorCatatan('');
   };
