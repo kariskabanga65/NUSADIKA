@@ -1,3 +1,4 @@
+import { BARIS_PER_HALAMAN } from '@/lib/config';
 import { ApiError } from './response';
 
 export const escapeLike = (teks) => teks.replace(/[\\%_]/g, '\\$&');

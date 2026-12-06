@@ -50,13 +50,13 @@ export default function ProfileDropdown({ user }) {
         aria-haspopup="menu"
         aria-expanded={buka}
         aria-label={`Menu akun ${user.nama}`}
-        className="flex h-11 items-center gap-2 rounded-md px-1.5 hover:bg-ivory-100"
+        className={`flex h-11 items-center gap-2 rounded-md px-1.5 transition-colors hover:bg-ivory-100 ${buka ? 'bg-ivory-100' : ''}`}
       >
         <span className="grid size-8 place-items-center rounded-full bg-navy-900 text-xs font-semibold text-ivory" aria-hidden>
           {inisial(user.nama)}
         </span>
         <span className="hidden max-w-40 truncate font-medium lg:block">{user.nama}</span>
-        <ChevronDown size={16} className="text-slate" aria-hidden />
+        <ChevronDown size={16} className={`text-slate transition-transform duration-200 ${buka ? 'rotate-180 text-navy-900' : ''}`} aria-hidden />
       </button>
       {buka && (
         <div role="menu" className="anim-toast absolute right-0 top-full z-40 mt-2 w-60 overflow-hidden rounded-md border border-hairline bg-white py-1 shadow-md">

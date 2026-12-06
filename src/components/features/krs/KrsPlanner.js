@@ -9,6 +9,7 @@ import Button from '@/components/ui/Button';
 import Card from '@/components/ui/Card';
 import ConfirmDialog from '@/components/ui/ConfirmDialog';
 import EmptyState from '@/components/ui/EmptyState';
+import FilterSelect from '@/components/ui/FilterSelect';
 import SksMeter from '@/components/ui/SksMeter';
 import { StatusKrs } from '@/components/ui/StatusBadge';
 import { Table, Td, Th, Thead, Tr } from '@/components/ui/Table';
@@ -18,6 +19,7 @@ import { MAKS_SKS } from '@/lib/config';
 import { tanggal } from '@/lib/format';
 
 const LABEL_STATUS_MHS = { CUTI: 'Cuti', LULUS: 'Lulus', NONAKTIF: 'Nonaktif' };
+const OPSI_SEMESTER = [1, 2, 3, 4, 5, 6, 7, 8].map((n) => ({ value: String(n), label: String(n) }));
 
 function BannerStatus({ krs, onRevisi, proses }) {
   if (krs.status === 'DRAFT') {
@@ -231,14 +233,7 @@ export default function KrsPlanner({ krs, mataKuliah, labelPeriode, statusMahasi
               <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate" aria-hidden />
               <input type="search" value={cari} onChange={(e) => setCari(e.target.value)} placeholder="Cari kode atau nama…" aria-label="Cari mata kuliah" className="h-12 w-full rounded-md border border-slate-400 bg-white pl-9 pr-3 text-base md:h-10 md:text-sm" />
             </div>
-            <select value={semester} onChange={(e) => setSemester(e.target.value)} aria-label="Filter semester" className="h-12 rounded-md border border-slate-400 bg-white px-3 text-base md:h-10 md:text-sm">
-              <option value="">Semester: Semua</option>
-              {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => (
-                <option key={n} value={n}>
-                  Semester: {n}
-                </option>
-              ))}
-            </select>
+            <FilterSelect label="Semester" value={semester} onChange={setSemester} options={OPSI_SEMESTER} />
           </div>
           {tampil.length === 0 ? (
             <EmptyState icon={Search} title="Tidak ada mata kuliah yang cocok." />

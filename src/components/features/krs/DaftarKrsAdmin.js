@@ -60,16 +60,15 @@ export default function DaftarKrsAdmin({ data, page, limit, total, hitungan, sta
           </div>
         </div>
         <ListToolbar adaFilter={adaFilter} onReset={reset}>
-          <label className="w-full sm:hidden">
-            <span className="sr-only">Status</span>
-            <select value={status} onChange={(e) => url.set({ status: e.target.value })} className="h-12 w-full rounded-md border border-slate-400 bg-white px-3 text-base">
-              {TAB.map(([s, label]) => (
-                <option key={s} value={s}>
-                  {`Status: ${label} (${jumlah(s)})`}
-                </option>
-              ))}
-            </select>
-          </label>
+          <div className="w-full sm:hidden">
+            <FilterSelect
+              label="Status"
+              tanpaSemua
+              value={status}
+              onChange={(v) => url.set({ status: v })}
+              options={TAB.map(([s, label]) => ({ value: s, label: `${label} (${jumlah(s)})` }))}
+            />
+          </div>
           <SearchInput value={url.get('q')} onChange={cari} placeholder="Cari NIM atau nama…" />
           <FilterSelect
             label="Periode"
