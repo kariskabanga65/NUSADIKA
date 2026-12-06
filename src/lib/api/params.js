@@ -1,12 +1,12 @@
-// Parameter daftar (PRD §12.1): ?page=&limit=&q=&sort=&order=. Dipakai Route Handler
-// (URLSearchParams) dan halaman server (objek searchParams).
-import { BARIS_PER_HALAMAN } from '@/lib/config';
 import { ApiError } from './response';
+
+export const escapeLike = (teks) => teks.replace(/[\\%_]/g, '\\$&');
 
 export function ambil(sumber, nama) {
   const v = typeof sumber?.get === 'function' ? sumber.get(nama) : sumber?.[nama];
   const s = Array.isArray(v) ? v[0] : v;
-  return typeof s === 'string' ? s.trim() : '';
+  const bersih = typeof s === 'string' ? s.trim() : '';
+  return nama === 'q' ? escapeLike(bersih) : bersih;
 }
 
 export function bacaHalaman(sumber) {
@@ -16,7 +16,6 @@ export function bacaHalaman(sumber) {
   return { page, limit, offset: (page - 1) * limit };
 }
 
-// Kolom sort dipilih dari whitelist (NFR-001).
 export function bacaUrutan(sumber, whitelist, bawaan) {
   const sort = ambil(sumber, 'sort');
   const order = ambil(sumber, 'order').toLowerCase() === 'desc' ? 'desc' : 'asc';

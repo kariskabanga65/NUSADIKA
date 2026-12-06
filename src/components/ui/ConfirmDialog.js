@@ -18,7 +18,7 @@ export default function ConfirmDialog({ open, onClose, onConfirm, title, descrip
           <Button variant="secondary" onClick={onClose} disabled={loading} autoFocus>
             Batal
           </Button>
-          {extraAction ??
+          {extraAction ||
             (onConfirm && (
               <Button variant={variant === 'danger' ? 'danger' : 'primary'} onClick={onConfirm} loading={loading}>
                 {confirmLabel}

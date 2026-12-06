@@ -3,10 +3,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { Search, X } from 'lucide-react';
 
-// Debounce 400 ms; Esc mengosongkan (design.md C-06).
 export default function SearchInput({ value, onChange, placeholder, label }) {
   const [teks, setTeks] = useState(value);
   const terakhir = useRef(value);
+  const aksi = useRef(onChange);
+
+  useEffect(() => {
+    aksi.current = onChange;
+  });
 
   useEffect(() => {
     if (value !== terakhir.current) {
@@ -16,13 +20,13 @@ export default function SearchInput({ value, onChange, placeholder, label }) {
   }, [value]);
 
   useEffect(() => {
-    if (teks === terakhir.current) return;
+    if (teks.trim() === terakhir.current) return;
     const t = setTimeout(() => {
-      terakhir.current = teks;
-      onChange(teks.trim());
+      terakhir.current = teks.trim();
+      aksi.current(terakhir.current);
     }, 400);
     return () => clearTimeout(t);
-  }, [teks, onChange]);
+  }, [teks]);
 
   return (
     <div className="relative w-full md:max-w-xs">

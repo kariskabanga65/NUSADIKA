@@ -1,7 +1,7 @@
 import Badge from './Badge';
 
 const MAHASISWA = { AKTIF: ['success', 'Aktif'], CUTI: ['warning', 'Cuti'], LULUS: ['info', 'Lulus'], NONAKTIF: ['neutral', 'Nonaktif'] };
-const KRS = { DRAFT: ['neutral', 'Draft'], DIAJUKAN: ['warning', 'Menunggu'], DISETUJUI: ['success', 'Disetujui'], DITOLAK: ['danger', 'Ditolak'] };
+const KRS = { DRAFT: ['neutral', 'Draft'], DIAJUKAN: ['warning', 'Diajukan'], DISETUJUI: ['success', 'Disetujui'], DITOLAK: ['danger', 'Ditolak'] };
 
 export function StatusMahasiswa({ status }) {
   const [v, l] = MAHASISWA[status] ?? ['neutral', status];

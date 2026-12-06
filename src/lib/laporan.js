@@ -1,4 +1,3 @@
-// Jenis laporan P-19 (/admin/laporan/[jenis]) dan pembacaan filternya (FR-054).
 import { bacaBilangan } from '@/lib/api/params';
 import { ApiError } from '@/lib/api/response';
 import { PROGRAM_STUDI, periodeAktif } from '@/lib/config';
@@ -19,8 +18,6 @@ function pilihan(nilai, daftar, nama) {
   return nilai;
 }
 
-// periode: { tahunAkademik, semester } atau null (dipakai periode aktif).
-// Melempar 400 bila filter tidak valid; halaman server menangkapnya dan memakai default.
 export function filterLaporan(jenis, ambil, periode) {
   const aktif = periodeAktif();
   const p = periode ?? aktif;
@@ -29,7 +26,7 @@ export function filterLaporan(jenis, ambil, periode) {
     case 'mahasiswa':
       return {
         programStudi: pilihan(ambil('programStudi'), PROGRAM_STUDI, 'programStudi'),
-        angkatan: bacaBilangan({ get: ambil }, 'angkatan', { min: 1900, max: 2100 }),
+        angkatan: bacaBilangan({ get: ambil }, 'angkatan', { min: 2000, max: 2100 }),
         status: pilihan(ambil('status'), STATUS_MAHASISWA, 'status'),
       };
     case 'mata-kuliah':
