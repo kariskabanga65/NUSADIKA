@@ -4,7 +4,6 @@ import { STATUS_KRS } from './krsRepository';
 import { mataKuliahDiampu } from './mataKuliahRepository';
 import { khsMahasiswa } from './nilaiRepository';
 
-// FR-009: statistik dari agregasi SQL (COUNT, GROUP BY), bukan nilai statis.
 export async function dashboardAdmin({ tahunAkademik, semester }) {
   const [hitung, perStatus, menunggu] = await Promise.all([
     query(
@@ -21,9 +20,9 @@ export async function dashboardAdmin({ tahunAkademik, semester }) {
     query(
       `SELECT k.id, m.nim, m.nama, m.program_studi, k.tanggal_pengajuan,
               COALESCE(SUM(dk.sks_diambil), 0) AS total_sks
-         FROM krs k
-         JOIN mahasiswa m        ON m.id = k.mahasiswa_id
-         LEFT JOIN detail_krs dk ON dk.krs_id = k.id
+          FROM krs k
+          JOIN mahasiswa m        ON m.id = k.mahasiswa_id
+          LEFT JOIN detail_krs dk ON dk.krs_id = k.id
         WHERE k.status = 'DIAJUKAN' AND k.tahun_akademik = $1 AND k.semester_akademik = $2
         GROUP BY k.id, m.id
         ORDER BY k.tanggal_pengajuan DESC NULLS LAST
@@ -50,7 +49,6 @@ export async function dashboardAdmin({ tahunAkademik, semester }) {
   };
 }
 
-// FR-010: hanya MK milik dosen; peserta dari KRS DISETUJUI periode aktif.
 export async function dashboardDosen(dosenId, periode) {
   const mataKuliah = await mataKuliahDiampu(dosenId, periode);
   const totalPeserta = mataKuliah.reduce((s, m) => s + Number(m.jumlahPeserta), 0);
@@ -58,13 +56,12 @@ export async function dashboardDosen(dosenId, periode) {
   return { jumlahMataKuliah: mataKuliah.length, totalPeserta, belumDinilai: totalPeserta - totalDinilai, mataKuliah };
 }
 
-// FR-011: identitas (dari sesi), KRS periode aktif, IPK, dan nilai terbaru.
 export async function dashboardMahasiswa(mahasiswaId, { tahunAkademik, semester }) {
   const [krs, khs] = await Promise.all([
     query(
       `SELECT k.id, k.status, k.catatan, COUNT(dk.id) AS jumlah_mk, COALESCE(SUM(dk.sks_diambil), 0) AS total_sks
-         FROM krs k
-         LEFT JOIN detail_krs dk ON dk.krs_id = k.id
+          FROM krs k
+          LEFT JOIN detail_krs dk ON dk.krs_id = k.id
         WHERE k.mahasiswa_id = $1 AND k.tahun_akademik = $2 AND k.semester_akademik = $3
         GROUP BY k.id`,
       [mahasiswaId, tahunAkademik, semester],
@@ -73,7 +70,8 @@ export async function dashboardMahasiswa(mahasiswaId, { tahunAkademik, semester 
   ]);
   const r = krs.rows[0];
   const ipPeriodeIni = khs.periode.find((p) => p.tahunAkademik === tahunAkademik && p.semester === semester)?.ip ?? null;
-  const nilaiTerbaru = khs.periode.flatMap((p) => p.nilai).slice(0, 5);
+  // Hanya mata kuliah yang sudah bernilai; yang belum dinilai tidak boleh mendorong nilai asli keluar.
+  const nilaiTerbaru = khs.periode.flatMap((p) => p.nilai).filter((n) => n.angka !== null).slice(0, 5);
   return {
     krs: r ? { id: r.id, status: r.status, catatan: r.catatan, jumlahMk: Number(r.jumlah_mk), totalSks: Number(r.total_sks) } : null,
     maksSks: MAKS_SKS,
@@ -81,4 +79,19 @@ export async function dashboardMahasiswa(mahasiswaId, { tahunAkademik, semester 
     ipPeriodeIni,
     nilaiTerbaru,
   };
+}
+
+// Mata kuliah pada KRS mahasiswa di periode aktif (apa pun statusnya), untuk beranda mahasiswa.
+export async function mataKuliahPeriode(mahasiswaId, { tahunAkademik, semester }) {
+  const { rows } = await query(
+    `SELECT mk.id, mk.kode, mk.nama, dk.sks_diambil AS sks, d.nama AS dosen
+        FROM krs k
+        JOIN detail_krs dk  ON dk.krs_id = k.id
+        JOIN mata_kuliah mk ON mk.id = dk.mata_kuliah_id
+        JOIN dosen d        ON d.id = mk.dosen_id
+      WHERE k.mahasiswa_id = $1 AND k.tahun_akademik = $2 AND k.semester_akademik = $3
+      ORDER BY mk.kode`,
+    [mahasiswaId, tahunAkademik, semester],
+  );
+  return rows.map((r) => ({ id: r.id, kode: r.kode, nama: r.nama, sks: Number(r.sks), dosen: r.dosen }));
 }
