@@ -2,16 +2,13 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { ArrowUp, LayoutDashboard, LogIn, LogOut, Menu, X } from 'lucide-react';
+import { ArrowUp, LogIn, Menu, X } from 'lucide-react';
 import Logo from '@/components/layout/Logo';
-import { inisial } from '@/components/layout/inisial';
-import { useLogout } from '@/components/layout/useLogout';
+import ProfileDropdown from '@/components/layout/ProfileDropdown';
 import { NAVIGASI } from './konten';
 
-// Header beranda dan navigasi
+// Header beranda dan navigasi.
 export default function HeaderLanding({ tujuan, labelTujuan, navigasi = NAVIGASI, pengguna = null }) {
-  const { keluar, proses } = useLogout();
-  const Ikon = pengguna ? LayoutDashboard : LogIn;
   const [y, setY] = useState(0);
   const [progres, setProgres] = useState(0);
   const [aktif, setAktif] = useState('');
@@ -96,36 +93,16 @@ export default function HeaderLanding({ tujuan, labelTujuan, navigasi = NAVIGASI
             ))}
           </nav>
           <div className="flex items-center gap-2">
-            {pengguna && (
+            {pengguna ? (
+              <ProfileDropdown user={pengguna} />
+            ) : (
               <Link
-                href="/profil"
-                aria-label={`Profil ${pengguna.nama}`}
-                className="flex h-10 items-center gap-2 rounded-md px-1.5 transition-colors hover:bg-ivory-100 max-sm:hidden"
+                href={tujuan}
+                className="inline-flex h-10 items-center justify-center gap-2 rounded-md bg-navy-900 px-4 text-sm font-semibold text-white transition-colors hover:bg-navy-800 max-sm:hidden"
               >
-                <span className="grid size-8 place-items-center rounded-full bg-navy-900 text-xs font-semibold text-ivory" aria-hidden>
-                  {inisial(pengguna.nama)}
-                </span>
-                <span className="hidden max-w-40 truncate text-[13px] font-medium lg:block">{pengguna.nama}</span>
+                <LogIn size={16} aria-hidden />
+                {labelTujuan}
               </Link>
-            )}
-            <Link
-              href={tujuan}
-              className="inline-flex h-10 items-center justify-center gap-2 rounded-md bg-navy-900 px-4 text-sm font-semibold text-white transition-colors hover:bg-navy-800 max-sm:hidden"
-            >
-              <Ikon size={16} aria-hidden />
-              {labelTujuan}
-            </Link>
-            {pengguna && (
-              <button
-                type="button"
-                onClick={keluar}
-                disabled={proses}
-                aria-label="Keluar"
-                title="Keluar"
-                className="grid size-10 place-items-center rounded-md text-navy-900 transition-colors hover:bg-ivory-100 disabled:opacity-50 max-sm:hidden"
-              >
-                <LogOut size={18} aria-hidden />
-              </button>
             )}
             <button
               type="button"
@@ -161,26 +138,15 @@ export default function HeaderLanding({ tujuan, labelTujuan, navigasi = NAVIGASI
                   </a>
                 </li>
               ))}
-              <li className="pt-2">
-                <Link
-                  href={tujuan}
-                  className="flex h-11 items-center justify-center gap-2 rounded-md bg-navy-900 font-semibold text-white"
-                >
-                  <Ikon size={16} aria-hidden />
-                  {labelTujuan}
-                </Link>
-              </li>
-              {pengguna && (
-                <li>
-                  <button
-                    type="button"
-                    onClick={keluar}
-                    disabled={proses}
-                    className="flex h-11 w-full items-center justify-center gap-2 rounded-md border border-hairline font-semibold text-danger transition-colors hover:bg-ivory-100 disabled:opacity-50"
+              {!pengguna && (
+                <li className="pt-2">
+                  <Link
+                    href={tujuan}
+                    className="flex h-11 items-center justify-center gap-2 rounded-md bg-navy-900 font-semibold text-white"
                   >
-                    <LogOut size={16} aria-hidden />
-                    Keluar
-                  </button>
+                    <LogIn size={16} aria-hidden />
+                    {labelTujuan}
+                  </Link>
                 </li>
               )}
             </ul>

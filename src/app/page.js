@@ -25,7 +25,7 @@ export default async function Beranda() {
         dashboardMahasiswa(user.profil.mahasiswaId, periode),
         mataKuliahPeriode(user.profil.mahasiswaId, periode),
       ]);
-      return <BerandaMahasiswa profil={user.profil} data={data} mataKuliah={mataKuliah} periode={label} />;
+      return <BerandaMahasiswa profil={user.profil} akun={user} data={data} mataKuliah={mataKuliah} periode={label} />;
     } catch {
       // Gagal memuat ringkasan: tampilkan beranda biasa dengan tombol ke dashboard.
     }

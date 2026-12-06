@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { ChevronDown, CircleUser, KeyRound, LogOut } from 'lucide-react';
+import { ChevronDown, CircleUser, LayoutDashboard, LogOut } from 'lucide-react';
 import Badge from '@/components/ui/Badge';
 import { LABEL_ROLE } from '@/lib/roles';
 import { inisial } from './inisial';
@@ -65,11 +65,13 @@ export default function ProfileDropdown({ user }) {
             <p className="mb-2 truncate text-xs text-slate">{user.email}</p>
             <Badge dot={false} variant={user.role === 'ADMIN' ? 'admin' : 'outline'}>{LABEL_ROLE[user.role]}</Badge>
           </div>
+          {user.role === 'MAHASISWA' && (
+            <Link href="/mahasiswa" role="menuitem" onClick={() => setBuka(false)} className={kelasItem}>
+              <LayoutDashboard size={16} aria-hidden /> Dashboard
+            </Link>
+          )}
           <Link href="/profil" role="menuitem" onClick={() => setBuka(false)} className={kelasItem}>
             <CircleUser size={16} aria-hidden /> Profil
-          </Link>
-          <Link href="/profil#keamanan" role="menuitem" onClick={() => setBuka(false)} className={kelasItem}>
-            <KeyRound size={16} aria-hidden /> Ganti Password
           </Link>
           <div className="my-1 border-t border-hairline" />
           <button type="button" role="menuitem" onClick={keluar} disabled={proses} className={`${kelasItem} text-danger`}>

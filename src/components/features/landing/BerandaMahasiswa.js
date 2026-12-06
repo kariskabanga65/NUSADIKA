@@ -12,6 +12,7 @@ import { LABEL_STATUS_MAHASISWA } from '@/lib/validation/master';
 import { Reveal } from './Gerak';
 import HeaderLanding from './HeaderLanding';
 import { Informasi, JudulSeksi } from './LandingPage';
+import Maskot3D from './Maskot3D';
 import './landing.css';
 
 const NAVIGASI_MAHASISWA = [
@@ -50,37 +51,42 @@ function Hero({ profil, periode }) {
     return (
         <section className="latar-navy relative isolate overflow-hidden bg-navy-900 text-ivory">
         <div aria-hidden className="nd-pola-kawung absolute inset-0 -z-10 opacity-[0.09]" />
-        <div className="mx-auto max-w-7xl px-4 py-16 md:px-8 md:py-24">
+        <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)] gap-12 px-4 py-16 md:px-8 md:py-24 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-center">
+            <div>
             <p {...muncul(0)}>
-            <span className="text-xs font-semibold uppercase tracking-[0.24em] text-gold">{SUBJUDUL}</span>
+                <span className="text-xs font-semibold uppercase tracking-[0.24em] text-gold">{SUBJUDUL}</span>
             </p>
-            <h1 className="mt-4 max-w-3xl font-serif text-[32px]/10 font-semibold md:text-6xl/[1.1]" aria-label={`Selamat datang, ${profil.nama}`}>
-            {kata.map((k, i) => (
+            <h1 className="mt-4 font-serif text-[32px]/10 font-semibold md:text-6xl/[1.1]" aria-label={`Selamat datang, ${profil.nama}`}>
+                {kata.map((k, i) => (
                 <span key={i} aria-hidden>
-                <span className="nd-kata" style={{ animationDelay: `${150 + i * 70}ms` }}>
+                    <span className="nd-kata" style={{ animationDelay: `${150 + i * 70}ms` }}>
                     {k}
-                </span>{' '}
+                    </span>{' '}
                 </span>
-            ))}
+                ))}
             </h1>
             <p {...muncul(setelahJudul, 'mt-4 text-base font-medium tabular-nums text-navy-200')}>
-            {profil.nim} · {profil.programStudi} · Angkatan {profil.angkatan}
+                {profil.nim} · {profil.programStudi} · Angkatan {profil.angkatan}
             </p>
             <div {...muncul(setelahJudul + 100)}>
-            <p className="mt-6 max-w-xl text-navy-200">Berikut ringkasan studi Anda pada periode {periode}. Gunakan pintasan di bawah untuk langsung menuju menu yang Anda butuhkan.</p>
+                <p className="mt-6 max-w-xl text-navy-200">Berikut ringkasan studi Anda pada periode {periode}. Gunakan pintasan di bawah untuk langsung menuju menu yang Anda butuhkan.</p>
             </div>
             <div {...muncul(setelahJudul + 200)}>
-            <div className="mt-8 flex flex-wrap gap-3">
+                <div className="mt-8 flex flex-wrap gap-3">
                 <Link href="/mahasiswa" className={`${TOMBOL} nd-kilau group bg-ivory text-navy-900 hover:bg-white`}>
-                Buka Dashboard
-                <ArrowRight size={18} aria-hidden className="transition-transform duration-200 group-hover:translate-x-1" />
+                    Buka Dashboard
+                    <ArrowRight size={18} aria-hidden className="transition-transform duration-200 group-hover:translate-x-1" />
                 </Link>
                 <a href="#pintasan" className={`${TOMBOL} border border-navy-700 text-ivory hover:border-navy-300/50 hover:bg-navy-800`}>
-                Pintasan menu
+                    Pintasan menu
                 </a>
-            </div>
+                </div>
             </div>
             <p {...muncul(setelahJudul + 300, 'mt-12 text-[11px] font-semibold uppercase tracking-[0.16em] text-navy-300')}>{PILAR.join(' · ')}</p>
+            </div>
+            <Reveal delay={300} className="mx-auto w-full max-w-md lg:mx-0 lg:justify-self-end">
+            <Maskot3D />
+            </Reveal>
         </div>
         </section>
     );
@@ -224,7 +230,7 @@ function FooterRingkas() {
 }
 
 // Beranda personal mahasiswa yang sudah masuk.
-export default function BerandaMahasiswa({ profil, data, mataKuliah, periode }) {
+export default function BerandaMahasiswa({ profil, akun, data, mataKuliah, periode }) {
     return (
         <>
         <a href="#konten" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-white focus:px-4 focus:py-2">
@@ -233,7 +239,7 @@ export default function BerandaMahasiswa({ profil, data, mataKuliah, periode }) 
         <noscript>
             <style>{'[data-reveal]{opacity:1!important;translate:none!important}'}</style>
         </noscript>
-        <HeaderLanding tujuan="/mahasiswa" labelTujuan="Dashboard" navigasi={NAVIGASI_MAHASISWA} pengguna={{ nama: profil.nama }} />
+        <HeaderLanding tujuan="/mahasiswa" labelTujuan="Dashboard" navigasi={NAVIGASI_MAHASISWA} pengguna={{ nama: profil.nama, email: akun.email, role: akun.role }} />
         <main id="konten">
             <Hero profil={profil} periode={periode} />
             <Ringkasan profil={profil} data={data} mataKuliah={mataKuliah} periode={periode} />
